@@ -15,3 +15,6 @@ tanpa perlu Node.js atau framework berat.
 - 🗓️ Tampilan jadwal sebulan penuh
 - 🔒 API key aman di server-side (proxy PHP)
 - ⚡ Cache lokal daftar kota (tidak membebani rate limit API)
+
+## Example
+- https://sholat.cordiaz.com

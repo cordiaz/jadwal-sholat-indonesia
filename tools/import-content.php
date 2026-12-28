@@ -28,6 +28,7 @@ foreach (array_slice($argv, 4) as $arg) {
     }
     $columns[$field] = $matches[0];
 }
+$lengths = require __DIR__ . '/surah-lengths.php';
 $rows = [];
 $seen = [];
 while (($record = fgetcsv($input, 0, $delimiter, '"', '')) !== false) {
@@ -39,7 +40,7 @@ while (($record = fgetcsv($input, 0, $delimiter, '"', '')) !== false) {
     if ($quran) {
         $surah = filter_var($item['surah'] ?? '', FILTER_VALIDATE_INT);
         $ayah = filter_var($item['ayah'] ?? '', FILTER_VALIDATE_INT);
-        if ($surah < 1 || $surah > 114 || $ayah < 1 || $ayah > 286 || isset($seen[$surah][$ayah])) {
+        if ($surah < 1 || $surah > 114 || $ayah < 1 || $ayah > $lengths[$surah - 1] || isset($seen[$surah][$ayah])) {
             throw new RuntimeException('Nomor ayat tidak valid atau berulang');
         }
         $seen[$surah][$ayah] = true;
@@ -58,5 +59,8 @@ $dir = ($config['daily_data_dir'] ?? dirname(__DIR__) . '/data') . ($quran ? '/q
 if (!is_dir($dir) && !mkdir($dir, 0755, true)) exit(1);
 $target = $dir . '/' . ($quran ? $key : 'indonesian') . '.json';
 $tmp = tempnam($dir, 'import');
-if (file_put_contents($tmp, $json) !== strlen($json) || !rename($tmp, $target)) exit(1);
+if (file_put_contents($tmp, $json) !== strlen($json) || !rename($tmp, $target)) {
+    if (is_file($tmp)) unlink($tmp);
+    exit(1);
+}
 echo count($rows) . " baris ($version) -> $target\n";

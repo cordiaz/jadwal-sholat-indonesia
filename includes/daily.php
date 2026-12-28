@@ -46,7 +46,7 @@ function daily_render(array $config, DateTimeImmutable $date): void
     };
     ?>
     <section class="card daily-card" aria-label="Bacaan harian">
-        <?php foreach (['Ayat' => $ayah, 'Hadis' => $hadith] as $type => $item):
+        <?php foreach (['Ayat' => $ayah, 'Hadist' => $hadith] as $type => $item):
             if (!$item) continue; ?>
             <article>
                 <h2><?= $type ?> hari ini</h2>

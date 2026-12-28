@@ -156,7 +156,7 @@ input:focus{outline:2px solid var(--green-600);border-color:transparent;}
 
 .daily-card { border-top: 3px solid var(--gold); overflow-wrap: anywhere; }
 .daily-card article + article { border-top: 1px solid var(--green-100); margin-top: 20px; padding-top: 20px; }
-.daily-card h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--green-900); }
+.daily-card h2 { margin: 0 0 8px; font-size: 1rem; color: var(--green-900); text-shadow: 0 2px 4px rgba(28, 138, 90, .5); }
 .daily-card strong, .daily-card summary, .daily-card a { color: var(--green-700); }
 .daily-card strong { font-size: .9rem; }
 .daily-card p { margin: 12px 0; white-space: pre-wrap; line-height: 1.75; }

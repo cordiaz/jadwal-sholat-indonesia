@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/includes/daily.php";
 $config = require __DIR__ . '/config.php';
 date_default_timezone_set($config['timezone']);
 $appName = htmlspecialchars($config['app_name']);
@@ -9,7 +10,7 @@ $appName = htmlspecialchars($config['app_name']);
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= $appName ?></title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=<?= (int) @filemtime(__DIR__ . '/assets/style.css') ?>">
 </head>
 <body>
 
@@ -48,6 +49,8 @@ $appName = htmlspecialchars($config['app_name']);
             </tbody>
         </table>
     </section>
+
+    <?php daily_render($config, new DateTimeImmutable()); ?>
 
     <section class="card month-card">
         <h3>Jadwal Sebulan</h3>

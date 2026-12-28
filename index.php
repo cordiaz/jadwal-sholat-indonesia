@@ -34,8 +34,6 @@ $appName = htmlspecialchars($config['app_name']);
         <button id="btnLoad" class="btn-primary">Tampilkan Jadwal</button>
     </section>
 
-    <?php daily_render($config, new DateTimeImmutable()); ?>
-
     <section id="statusBox" class="card status-card hidden"></section>
 
     <section id="scheduleCard" class="card schedule-card hidden">
@@ -68,6 +66,8 @@ $appName = htmlspecialchars($config['app_name']);
             </table>
         </div>
     </section>
+
+    <?php daily_render($config, new DateTimeImmutable()); ?>
 
 </main>
 

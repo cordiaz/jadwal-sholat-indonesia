@@ -4,6 +4,8 @@
  * Ganti 'ISI_API_KEY_ANDA' dengan API key dari https://dashboard.api.co.id
  */
 return [
+    'daily_translation' => 'indonesian_affairs',
+    'daily_data_dir' => __DIR__ . '/data',
     'api_base'        => 'https://use.api.co.id/regional/indonesia/prayer-times',
     'api_key'         => 'ISI_API_KEY_ANDA',
     'cache_dir'       => __DIR__ . '/cache',

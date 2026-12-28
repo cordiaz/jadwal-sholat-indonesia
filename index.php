@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/includes/daily.php";
 $config = require __DIR__ . '/config.php';
 date_default_timezone_set($config['timezone']);
 $appName = htmlspecialchars($config['app_name']);
@@ -32,6 +33,8 @@ $appName = htmlspecialchars($config['app_name']);
 
         <button id="btnLoad" class="btn-primary">Tampilkan Jadwal</button>
     </section>
+
+    <?php daily_render($config, new DateTimeImmutable()); ?>
 
     <section id="statusBox" class="card status-card hidden"></section>
 
